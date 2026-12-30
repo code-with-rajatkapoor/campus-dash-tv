@@ -165,7 +165,7 @@ app.use("/api", (req, res) => {
   res.status(404).json({ success: false, error: "API route not found." });
 });
 
-app.use((req, res) => res.sendFile(path.join(__dirname, 'public', 'index.html')));
+app.use((req, res) => res.sendFile(path.join(__dirname, "public", "index.html")));
 
 app.use((error, req, res, next) => {
   if (error instanceof SyntaxError && error.status === 400 && "body" in error) {
@@ -175,6 +175,10 @@ app.use((error, req, res, next) => {
   return res.status(500).json({ success: false, error: "Unexpected server error." });
 });
 
-app.listen(PORT, () => {
-  console.log("CampusDash TV server listening on port " + PORT);
-});
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log("CampusDash TV server listening on port " + PORT);
+  });
+}
+
+module.exports = { app };
